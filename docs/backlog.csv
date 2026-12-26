@@ -1,0 +1,27 @@
+﻿ID,Title,Requirements,Priority,Owner,O (h),M (h),P (h),Estimate (h),Depends on,Week,Acceptance criterion,State
+PB-01,"Prepare data: checksum, near-duplicates, split","REQ-F-09, N-08",Must,Beknur,5,7,12,7.5,—,W3,AT-12 passes; manifest in the repository,Done
+PB-02,"PoC: train and compare B0, B1, LR, SVM",REQ-F-10,Must,Rafael,6,8,14,8.7,PB-01,W3,PC-1…PC-4 reported in poc_results.json,Done
+PB-03,Inference and exact explanation,"REQ-F-02, F-03, F-04, N-07",Must,Sanzhar,5,7,12,7.5,PB-02,W3,"AT-02, AT-03, AT-04 pass",Done
+PB-04,Prediction API with safe errors and no-verdict rule,"REQ-F-01, F-02, F-05, S-01",Must,Sanzhar,4,6,11,6.5,PB-03,W3,"AT-01, AT-05, AT-06, AT-07 pass",Done
+PB-05,Session history and wrong-result mark,"REQ-F-06, F-07, S-01, S-02",Must,Rafael,4,6,11,6.5,PB-04,W3,"AT-08, AT-09 pass",Done
+PB-06,First interface in EN/RU/KZ,"REQ-F-01, F-04, F-05, F-08",Must,Beknur,5,8,14,8.5,PB-04,W3,AT-10 passes,Done
+PB-07,Docker Compose with PostgreSQL and migrations,REQ-N-06,Must,Sanzhar,8,12,22,13.0,PB-05,W4,"`docker compose up` starts UI, API and database; AT-01…AT-10 pass in it",To do
+PB-12,"Calibrate probability, extend the C grid, freeze the model",REQ-N-01,Must,Rafael,6,9,18,10.0,PB-02,W4,Reliability plot; best C not at the grid edge; frozen version tagged,To do
+PB-09,"Interface: keyboard use, contrast, delete button, approved Kazakh text","REQ-F-08, F-11, N-04",Must,Beknur,7,10,19,11.0,PB-06,W4,Keyboard-only check passes; Kazakh strings approved,To do
+PB-10,Browser tests in CI,"REQ-N-04, N-05",Must,Beknur,4,7,16,8.0,"PB-07, PB-09",W5,AT-10 runs on every pull request,To do
+PB-13,One-time test-set evaluation,"REQ-N-01, F-10",Must,Rafael,5,8,17,9.0,PB-12,W5,AT-13 report with intervals and error list,To do
+PB-16,"Midterm demo, evidence and register update",All Must,Must,Sanzhar,6,9,18,10.0,"PB-07, PB-10, PB-13",W5,Tagged release; 5-minute demo without errors,To do
+PB-14,Collect ≥ 100 Russian SMS with consent; remove personal data; two labels each,REQ-F-05 (Russian),Should,Beknur,10,16,28,17.0,—,W4–W6,Consent form; ≥ 100 messages; label agreement reported,To do
+PB-08,"Rate limit, history deletion, 24-hour retention","REQ-F-11, S-03, S-04",Must,Sanzhar,6,9,18,10.0,PB-07,W6,"AT-16, AT-17 pass",To do
+PB-19,"A3 report: tagged release, CI and code review evidence",REQ-N-05,Must,Rafael,8,12,22,13.0,PB-13,W6,Release tag; passing CI run; links to reviewed pull requests,To do
+PB-18,Security review (OWASP Top 10:2025) and dependency scan,REQ-S-01…S-05,Must,Sanzhar,6,9,18,10.0,PB-08,W7,Checklist complete; AT-18 passes,To do
+PB-20,Usability pilot with 5 adults,REQ-N-03,Must,Beknur,7,10,19,11.0,PB-09,W7,AT-14 result with observations,To do
+PB-11,"CI: Compose build, PostgreSQL job, dependency scan","REQ-N-05, S-05",Must,Beknur,5,8,17,9.0,PB-07,W7,Pull request fails when any job fails,To do
+PB-15,Russian pilot evaluation and go/no-go,"REQ-F-05, F-10",Should,Rafael,8,13,24,14.0,"PB-13, PB-14",W7,Per-language table; decision recorded as an ADR,To do
+PB-23,Fix findings of the pilot and tests,"REQ-N-03, N-05",Must,Rafael,7,10,19,11.0,PB-20,W8,No open critical or major defect,To do
+PB-24,A4 evaluation and efficiency report,All,Must,Sanzhar,8,12,22,13.0,"PB-18, PB-20",W8,Submitted with evidence links,To do
+PB-22,Staging deployment with HTTPS,REQ-N-06,Should,Sanzhar,10,14,24,15.0,"PB-11, PB-18",W9,Smoke test passes on the staging address,To do
+PB-17,Load test on a declared laptop,REQ-N-02,Must,Sanzhar,4,6,14,7.0,PB-07,W9,AT-11 passes in Docker; settings recorded,To do
+PB-25,Clean-machine reproducibility check,"REQ-N-06, N-08",Must,Rafael,7,10,19,11.0,"PB-07, PB-13",W9,AT-15 passes,To do
+PB-21,Statistics view,REQ-F-12,Should,Rafael,7,10,19,11.0,PB-08,W9,AT-19 passes,To do
+PB-26,Final report and presentation,All,Must,Beknur,14,20,38,22.0,"PB-24, PB-25",W9–W10,Submitted by the Endterm,To do
