@@ -1,0 +1,14 @@
+digraph c2 { rankdir=LR; nodesep=0.3; ranksep=0.7; dpi=170; node [shape=box style="rounded,filled" fillcolor=white fontname="Carlito" fontsize=15 margin="0.16,0.11"]; edge [fontname="Carlito" fontsize=13.5]; fontname="Carlito"; fontsize=15; compound=true;
+subgraph cluster_b { label="User device (untrusted)"; style=dashed; color=gray40;
+ ui [label=<<b>Web interface</b><br/>[React + TypeScript]<br/>Input, result, highlights,<br/>EN / RU / KZ, session history>]; }
+subgraph cluster_s { label="Server: one Docker Compose host (planned, Week 4)"; style=dashed; color=gray40;
+ api [label=<<b>API service</b><br/>[FastAPI, one deployable unit]<br/>Validation, session, inference,<br/>explanation, history> fillcolor="#e3e3e3" penwidth=2];
+ db [label=<<b>History database</b><br/>[PostgreSQL 16]<br/>Metadata only, no message text> shape=cylinder];
+ file [label=<<b>Model file</b><br/>[joblib, read-only]<br/>Weights, threshold, versions> shape=note style=filled]; }
+subgraph cluster_o { label="Team laptop (offline)"; style=dashed; color=gray40;
+ ml [label=<<b>Training pipeline</b><br/>[Python, scikit-learn]<br/>De-duplicate, split, train,<br/>evaluate>]; }
+ui -> api [label="JSON /api/v1\nHTTPS + session cookie"];
+api -> db [label="SQL, internal\nnetwork only"];
+api -> file [label="loads at start,\nchecks version"];
+ml -> file [label="writes after\nevaluation" constraint=true ];
+}

@@ -1,0 +1,15 @@
+digraph c3 { rankdir=LR; nodesep=0.35; ranksep=0.55; dpi=170; node [shape=box style="rounded,filled" fillcolor=white fontname="Carlito" fontsize=16 margin="0.13,0.09"]; edge [fontname="Carlito" fontsize=14.5]; fontname="Carlito"; fontsize=16;
+ui [label=<<b>Web<br/>interface</b>> style="rounded,filled,dashed"];
+subgraph cluster_api { label="API service"; style=dashed; color=gray40;
+ contract [label=<<b>C1 Contract</b><br/>schemas.py<br/>1-1,000 characters,<br/>safe errors>];
+ app [label=<<b>C2 Application</b><br/>main.py<br/>routes, session,<br/>log, no-verdict rule> fillcolor="#e3e3e3"]; }
+subgraph cluster_ml { label="Shared ml package (also used by training)"; style=dashed; color=gray40;
+ model [label=<<b>C4 Model</b><br/>model.py<br/>score, probability,<br/>contributions, coverage>];
+ prep [label=<<b>C3 Preprocessing</b><br/>preprocess.py<br/>tokens, positions,<br/>language>]; {rank=same; model; prep} }
+hist [label=<<b>C5 History</b><br/>storage.py (API service)<br/>add, list, flag by session>];
+db [label=<<b>PostgreSQL</b>> shape=cylinder];
+ui -> contract [label="1 text"]; contract -> app [label="2 valid\ntext"];
+app -> model [label="3 predict"]; model -> prep [label="             4 tokens"];
+app -> prep [label="5 language"]; app -> hist [label="6 metadata"]; hist -> db;
+app -> ui [label="7 verdict or no verdict" constraint=false];
+}

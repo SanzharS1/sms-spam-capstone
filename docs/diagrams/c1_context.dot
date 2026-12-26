@@ -1,0 +1,10 @@
+digraph c1 { rankdir=LR; nodesep=0.35; ranksep=1.1; dpi=170; node [shape=box style="rounded,filled" fillcolor=white fontname="Carlito" fontsize=12 margin="0.18,0.12"]; edge [fontname="Carlito" fontsize=10.5];
+user [label=<<b>SMS user</b><br/>[Person]<br/>Wants a second opinion<br/>on one message>];
+maint [label=<<b>Team member</b><br/>[Person]<br/>Trains, evaluates and<br/>releases the model>];
+sys [label=<<b>SMS Spam Check</b><br/>[Software system]<br/>Classifies one pasted SMS, explains<br/>the result or gives no verdict> fillcolor="#e3e3e3" penwidth=2];
+data [label=<<b>UCI SMS Spam Collection</b><br/>[External data source]<br/>5,574 English messages, CC BY 4.0> style="rounded,filled,dashed"];
+{rank=same; user; maint}
+user -> sys [label="pastes text, reads result\n[HTTPS]"];
+maint -> sys [label="runs offline pipeline,\nreleases model file"];
+sys -> data [label="downloads once,\nchecks SHA-256"];
+}
