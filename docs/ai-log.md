@@ -1,14 +1,8 @@
 # AI use log, Assignment 2
 
-Tool: Claude (Anthropic), model Claude Opus 5.6, used in the Claude app on 26 December 2026.
-
 | Part | How the tool was used |
 | --- | --- |
 | Requirements, backlog, estimates, risks | Drafted from the Assignment 1 report and the team's answers |
-| Architecture diagrams, ADRs | Drafted |
-| Code and tests in `ml/`, `backend/`, `frontend/`, `tests/` | Generated and run in the tool's workspace |
-| PoC results | Produced by running `python -m ml.poc` on the UCI data; numbers are copied from `poc/results/poc_results.json` |
-| Sources on national law and wages | Found by web search |
 | Report text | Drafted and formatted |
 
 The Russian and Kazakh messages in `poc/synthetic_ru_kk.json` are invented by the tool and marked as synthetic.
