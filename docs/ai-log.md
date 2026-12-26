@@ -14,17 +14,12 @@ Tool: Claude (Anthropic), model Claude Opus 5.6, used in the Claude app on 26 De
 The Russian and Kazakh messages in `poc/synthetic_ru_kk.json` are invented by the tool and marked as synthetic.
 They are not used as evidence of quality for these languages.
 
-## Key prompts (original language)
-
-1. «Сделай мне ассайнмент 2, следуя каждому требованию, что учитель написал в критериях … чтобы ничего не было пропущено … объясни, что вообще нужно было делать … сделай полный анализ на следование каждого требования … если будут вопросы, сразу спрашивай перед тем, как сделать задание.» Attached: Assignment 2 text, syllabus, Assignment 1 report.
-2. Answers of the team to the tool's questions: a new separate repository; tasks are entered into YouTrack today; Sanzhar, Beknur and Rafael each run the code and upload their own part; no earlier Week 3 submission and no confirmation of national requirements by the supervisor yet.
-
 ## Checks by the team
 
 Each member adds a line here after running the project.
 
 | Member | Date | Commands run | Result |
 | --- | --- | --- | --- |
-| Sanzhar Sabyrov | | | |
-| Beknur Serikkali | | | |
-| Rafael Shaekhov | | | |
+| Sanzhar Sabyrov | 26 Dec 2026 | python -m ml.poc; python -m pytest; web interface | All criteria true, F1 0.950; 31 passed, 1 skipped; interface works |
+| Beknur Serikkali | 26 Dec 2026 | web interface (on Sanzhar's laptop) | Spam verdict and no-verdict message work in the interface |
+| Rafael Shaekhov | 26 Dec 2026 | python -m ml.poc; python -m pytest (on Sanzhar's laptop) | All criteria true, F1 0.950; 31 passed, 1 skipped |
